@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to HTML Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Text to HTML Converter</h1>
+        <div class="editor-container">
+            <div class="input-section">
+                <h2>Write your content:</h2>
+                <div class="editor-container">
+                    <div class="toolbar">
+                        <div class="format-buttons">
+                            <button type="button" class="format-btn" data-command="formatBlock" data-value="p" title="Paragraph">¶</button>
+                            <button type="button" class="format-btn" data-command="formatBlock" data-value="h1" title="Heading 1">H1</button>
+                            <button type="button" class="format-btn" data-command="formatBlock" data-value="h2" title="Heading 2">H2</button>
+                            <button type="button" class="format-btn" data-command="formatBlock" data-value="h3" title="Heading 3">H3</button>
+                            <div class="divider"></div>
+                            <button type="button" class="format-btn" data-command="bold" title="Bold"><b>B</b></button>
+                            <button type="button" class="format-btn" data-command="italic" title="Italic"><i>I</i></button>
+                            <button type="button" class="format-btn" data-command="underline" title="Underline"><u>U</u></button>
+                            <div class="divider"></div>
+                            <button type="button" class="format-btn" data-command="insertUnorderedList" title="Bullet List">•</button>
+                            <button type="button" class="format-btn" data-command="insertOrderedList" title="Numbered List">1.</button>
+                            <div class="divider"></div>
+                            <div class="dropdown">
+                                <button type="button" class="format-btn" title="Font Family" id="fontFamilyBtn">
+                                    <span style="font-family: Arial, sans-serif">A</span>
+                                    <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a href="#" data-command="fontName" data-value="Arial, sans-serif">Arial</a>
+                                    <a href="#" data-command="fontName" data-value="'Times New Roman', serif">Times New Roman</a>
+                                    <a href="#" data-command="fontName" data-value="'Courier New', monospace">Courier New</a>
+                                    <a href="#" data-command="fontName" data-value="'Georgia', serif">Georgia</a>
+                                    <a href="#" data-command="fontName" data-value="'Verdana', sans-serif">Verdana</a>
+                                    <a href="#" data-command="fontName" data-value="'Impact', sans-serif">Impact</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <button type="button" class="format-btn" title="Font Size" id="fontSizeBtn">
+                                    <span>12px</span>
+                                    <span class="dropdown-arrow">▼</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <a href="#" data-command="fontSize" data-value="1">8px</a>
+                                    <a href="#" data-command="fontSize" data-value="2">10px</a>
+                                    <a href="#" data-command="fontSize" data-value="3" class="active">12px</a>
+                                    <a href="#" data-command="fontSize" data-value="4">14px</a>
+                                    <a href="#" data-command="fontSize" data-value="5">18px</a>
+                                    <a href="#" data-command="fontSize" data-value="6">24px</a>
+                                    <a href="#" data-command="fontSize" data-value="7">36px</a>
+                                </div>
+                            </div>
+                            <div class="divider"></div>
+                            <div class="color-picker">
+                                <input type="color" id="textColor" title="Text Color" value="#000000">
+                                <label for="textColor" class="color-label" title="Text Color">A</label>
+                            </div>
+                            <div class="color-picker">
+                                <input type="color" id="bgColor" title="Background Color" value="#ffffff">
+                                <label for="bgColor" class="color-label" title="Background Color">
+                                    <span style="background: #000; padding: 0 4px; color: #fff">A</span>
+                                </label>
+                            </div>
+                            <div class="divider"></div>
+                            <button type="button" class="format-btn" data-command="justifyLeft" title="Align Left">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="3" y1="12" x2="17" y2="12"></line>
+                                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="format-btn" data-command="justifyCenter" title="Center">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="9" y1="12" x2="21" y2="12"></line>
+                                    <line x1="7" y1="18" x2="17" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="format-btn" data-command="justifyRight" title="Align Right">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="12" x2="7" y2="12"></line>
+                                    <line x1="21" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="editor" class="editor" contenteditable="true" placeholder="Type your content here..."></div>
+                </div>
+                <button id="updatePreview" class="update-btn">Update Preview</button>
+            </div>
+            <div class="output-section">
+                <div class="output-header">
+                    <h2>HTML Output:</h2>
+                    <button id="copyBtn">Copy HTML</button>
+                </div>
+                <pre id="htmlOutput"></pre>
+            </div>
+        </div>
+        <div class="preview-section">
+            <h2>Preview:</h2>
+            <div id="preview" class="preview"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
